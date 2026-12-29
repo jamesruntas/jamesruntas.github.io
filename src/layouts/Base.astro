@@ -31,22 +31,11 @@ function isActive(href: string) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title} — James Runtas</title>
-  <meta name="description" content="James Runtas — Software Developer portfolio" />
+  <meta name="description" content="James Runtas — Technical Manager and engineer in Toronto. SR&ED advisory, software, cloud and cybersecurity." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <script is:inline>
-    // Apply theme before first paint to avoid flash
-    const t = sessionStorage.getItem('theme') || 'macintosh';
-    document.documentElement.setAttribute('data-theme', t);
-    const mac = {
-      '--bg':'#dddddd','--bg-dark':'#c0c0c0','--bg-panel':'#e8e8e8',
-      '--sidebar':'#c8c8c8','--border':'#555555','--text':'#111111',
-      '--text-dim':'#555555','--accent':'#cc0000','--accent2':'#990000',
-      '--teal':'#333333','--blue':'#0000cc','--green':'#006400',
-      '--yellow':'#8b6914','--body-bg':'#aaaaaa','--pixel-color':'#cc0000',
-    };
-    const themes = { macintosh: mac };
-    const vars = themes[t];
-    if (vars) Object.entries(vars).forEach(([k,v]) => document.documentElement.style.setProperty(k,v));
+    // Set the theme before first paint to avoid a flash
+    document.documentElement.dataset.theme = sessionStorage.getItem('theme') || 'solarized';
   </script>
 </head>
 <body>
@@ -109,7 +98,7 @@ function isActive(href: string) {
           <span class="bc-file">{file}</span>
         </div>
         <!-- Mobile theme toggle -->
-        <button class="mobile-theme-btn" id="mobile-theme-btn" title="Change theme">◐</button>
+        <button class="mobile-theme-btn" id="mobile-theme-btn" title="Change theme" aria-label="Change theme">◐</button>
       </div>
     </div>
 
@@ -190,80 +179,7 @@ function isActive(href: string) {
 </html>
 
 <script>
-  // ─────────────────────────────────────────
-  // THEME DEFINITIONS
-  // ─────────────────────────────────────────
-  const themes: Record<string, Record<string, string>> = {
-    solarized: {
-      '--bg':        '#fdf6e3',
-      '--bg-dark':   '#eee8d5',
-      '--bg-panel':  '#f5eedc',
-      '--sidebar':   '#e8e0cc',
-      '--border':    '#ccc4b0',
-      '--text':      '#4a4540',
-      '--text-dim':  '#93a1a1',
-      '--accent':    '#dc4f0a',
-      '--accent2':   '#cb4b16',
-      '--teal':      '#2aa198',
-      '--blue':      '#268bd2',
-      '--green':     '#859900',
-      '--yellow':    '#b58900',
-      '--body-bg':   '#d0c8b0',
-      '--pixel-color': '#dc4f0a',
-    },
-    matrix: {
-      '--bg':        '#0d0d0d',
-      '--bg-dark':   '#111111',
-      '--bg-panel':  '#0a0a0a',
-      '--sidebar':   '#111111',
-      '--border':    '#1a3a1a',
-      '--text':      '#00cc44',
-      '--text-dim':  '#2a6b2a',
-      '--accent':    '#00ff66',
-      '--accent2':   '#00cc44',
-      '--teal':      '#00cc44',
-      '--blue':      '#00ff66',
-      '--green':     '#00ff66',
-      '--yellow':    '#ccff00',
-      '--body-bg':   '#000000',
-      '--pixel-color': '#00ff66',
-    },
-    macintosh: {
-      '--bg':        '#dddddd',
-      '--bg-dark':   '#c0c0c0',
-      '--bg-panel':  '#e8e8e8',
-      '--sidebar':   '#c8c8c8',
-      '--border':    '#555555',
-      '--text':      '#111111',
-      '--text-dim':  '#555555',
-      '--accent':    '#000000',
-      '--accent2':   '#333333',
-      '--teal':      '#333333',
-      '--blue':      '#000080',
-      '--green':     '#006400',
-      '--yellow':    '#8b6914',
-      '--body-bg':   '#aaaaaa',
-      '--pixel-color': '#000000',
-    },
-    'blue-energy': {
-      '--bg':        '#e7f0ff',
-      '--bg-dark':   '#dce8ff',
-      '--bg-panel':  '#edf4ff',
-      '--sidebar':   '#d4e4ff',
-      '--border':    '#a8c4f0',
-      '--text':      '#1a2a4a',
-      '--text-dim':  '#5a7aaa',
-      '--accent':    '#4392f1',
-      '--accent2':   '#2a7adc',
-      '--teal':      '#0ea5e9',
-      '--blue':      '#4392f1',
-      '--green':     '#22c55e',
-      '--yellow':    '#f59e0b',
-      '--body-bg':   '#c8d8f8',
-      '--pixel-color': '#4392f1',
-    },
-  };
-
+  // Theme colours are in styles/global.css.
   const themeNames: Record<string, string> = {
     solarized:    'Solarized Light',
     matrix:       'Dark Matrix',
@@ -271,26 +187,9 @@ function isActive(href: string) {
     'blue-energy':'Blue Energy',
   };
 
-  // Extra per-theme class overrides for things CSS vars can't handle
-  const themeBodyClasses: Record<string, string> = {
-    solarized:    '',
-    matrix:       'theme-matrix',
-    macintosh:    'theme-mac',
-    'blue-energy':'',
-  };
-
   function applyTheme(name: string) {
-    const vars = themes[name];
-    if (!vars) return;
-    const root = document.documentElement;
-    Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v));
-    document.body.style.background = vars['--body-bg'];
-
-    // Body class for special per-theme overrides
-    document.body.className = themeBodyClasses[name] || '';
-
-    // Update html data-theme
-    root.setAttribute('data-theme', name);
+    if (!themeNames[name]) return;
+    document.documentElement.dataset.theme = name;
 
     // Update dropdown label
     const selected = document.getElementById('theme-selected');
@@ -333,6 +232,13 @@ function isActive(href: string) {
       themeMenu?.classList.remove('open');
       themeSelected?.setAttribute('aria-expanded', 'false');
     }
+  });
+
+  // ── MOBILE THEME BUTTON: next theme on each tap ──
+  document.getElementById('mobile-theme-btn')?.addEventListener('click', () => {
+    const names = Object.keys(themeNames);
+    const current = names.indexOf(document.documentElement.dataset.theme ?? '');
+    applyTheme(names[(current + 1) % names.length]);
   });
 
   // ── MOBILE SIDEBAR THEME BUTTONS ──
@@ -804,25 +710,25 @@ function isActive(href: string) {
   }
 
   /* ── MATRIX THEME EXTRAS ── */
-  body.theme-matrix .window {
+  :global(:root[data-theme="matrix"]) .window {
     box-shadow: 0 0 40px rgba(0,255,80,0.15), 0 0 0 1px #1a3a1a;
   }
-  body.theme-matrix .dot.r { background: #ff5f57; }
-  body.theme-matrix .dot.y { background: #febc2e; }
-  body.theme-matrix .dot.g { background: #28c840; }
-  body.theme-matrix .tree-file.active { background: #003300; color: #00ff66; }
-  body.theme-matrix .theme-selected { color: #00ff66; }
-  body.theme-matrix .statusbar::after {
+  :global(:root[data-theme="matrix"]) .dot.r { background: #ff5f57; }
+  :global(:root[data-theme="matrix"]) .dot.y { background: #febc2e; }
+  :global(:root[data-theme="matrix"]) .dot.g { background: #28c840; }
+  :global(:root[data-theme="matrix"]) .tree-file.active { background: #003300; color: #00ff66; }
+  :global(:root[data-theme="matrix"]) .theme-selected { color: #00ff66; }
+  :global(:root[data-theme="matrix"]) .statusbar::after {
     content: ' | matrix v4.2.1';
     color: #1a5a1a;
   }
 
   /* ── MACINTOSH THEME EXTRAS ── */
-  body.theme-mac .window {
+  :global(:root[data-theme="macintosh"]) .window {
     border-radius: 4px;
     box-shadow: 4px 4px 0 #555, 0 0 0 2px #555;
   }
-  body.theme-mac .titlebar {
+  :global(:root[data-theme="macintosh"]) .titlebar {
     background: repeating-linear-gradient(
       to bottom,
       #c0c0c0 0px, #c0c0c0 1px,
@@ -830,37 +736,37 @@ function isActive(href: string) {
     );
     border-bottom: 2px solid #555;
   }
-  body.theme-mac .titlebar-center {
+  :global(:root[data-theme="macintosh"]) .titlebar-center {
     font-family: 'Press Start 2P', monospace;
     font-size: 9px;
     color: #fff;
     text-shadow: 1px 1px 0 #000;
   }
-  body.theme-mac .tabbar {
+  :global(:root[data-theme="macintosh"]) .tabbar {
     background: #c0c0c0;
     border-bottom: 2px solid #555;
   }
-  body.theme-mac .tab.active {
+  :global(:root[data-theme="macintosh"]) .tab.active {
     background: #ffffff;
     border: 2px solid #555;
     border-bottom: none;
     border-radius: 3px 3px 0 0;
   }
-  body.theme-mac .sidebar {
+  :global(:root[data-theme="macintosh"]) .sidebar {
     border-right: 2px solid #555;
   }
-  body.theme-mac .tree-file.active {
+  :global(:root[data-theme="macintosh"]) .tree-file.active {
     background: #000080;
     color: #ffffff;
   }
-  body.theme-mac .statusbar {
+  :global(:root[data-theme="macintosh"]) .statusbar {
     border-top: 2px solid #555;
     background: #c0c0c0;
   }
-  body.theme-mac .content-header {
+  :global(:root[data-theme="macintosh"]) .content-header {
     border-bottom: 2px solid #555;
   }
-  body.theme-mac .theme-selected {
+  :global(:root[data-theme="macintosh"]) .theme-selected {
     border: 2px solid #555;
     border-radius: 2px;
     box-shadow: 1px 1px 0 #555;

@@ -15,8 +15,61 @@
   --blue:      #268bd2;
   --green:     #859900;
   --yellow:    #b58900;
+  --body-bg:   #d0c8b0;
   --mono: 'JetBrains Mono', 'Courier New', monospace;
   --pixel: 'Press Start 2P', monospace;
+}
+
+/* ── THEMES (Solarized is the default above) ── */
+:root[data-theme="matrix"] {
+  --bg:        #0d0d0d;
+  --bg-dark:   #111111;
+  --bg-panel:  #0a0a0a;
+  --sidebar:   #111111;
+  --border:    #1a3a1a;
+  --text:      #00cc44;
+  --text-dim:  #2a6b2a;
+  --accent:    #00ff66;
+  --accent2:   #00cc44;
+  --teal:      #00cc44;
+  --blue:      #00ff66;
+  --green:     #00ff66;
+  --yellow:    #ccff00;
+  --body-bg:   #000000;
+}
+
+:root[data-theme="macintosh"] {
+  --bg:        #dddddd;
+  --bg-dark:   #c0c0c0;
+  --bg-panel:  #e8e8e8;
+  --sidebar:   #c8c8c8;
+  --border:    #555555;
+  --text:      #111111;
+  --text-dim:  #555555;
+  --accent:    #000000;
+  --accent2:   #333333;
+  --teal:      #333333;
+  --blue:      #000080;
+  --green:     #006400;
+  --yellow:    #8b6914;
+  --body-bg:   #aaaaaa;
+}
+
+:root[data-theme="blue-energy"] {
+  --bg:        #e7f0ff;
+  --bg-dark:   #dce8ff;
+  --bg-panel:  #edf4ff;
+  --sidebar:   #d4e4ff;
+  --border:    #a8c4f0;
+  --text:      #1a2a4a;
+  --text-dim:  #5a7aaa;
+  --accent:    #4392f1;
+  --accent2:   #2a7adc;
+  --teal:      #0ea5e9;
+  --blue:      #4392f1;
+  --green:     #22c55e;
+  --yellow:    #f59e0b;
+  --body-bg:   #c8d8f8;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -25,7 +78,7 @@ html { scroll-behavior: smooth; }
 
 body {
   font-family: var(--mono);
-  background: #d0c8b0;
+  background: var(--body-bg);
   color: var(--text);
   min-height: 100vh;
   display: flex;
