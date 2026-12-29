@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import data from '../data/music.json';
 
-const { topTracks, topTracks200, topArtists, topAlbums, scrobbles, username, generatedAt } = data;
+const { topArtists, topAlbums, scrobbles, username, generatedAt } = data;
+const topTracks = data.topTracks.slice(0, 25);
 
 const maxTrack  = topTracks[0]?.playcount  ?? 1;
 const maxArtist = topArtists[0]?.playcount ?? 1;
@@ -12,9 +13,9 @@ const updated = new Date(generatedAt).toLocaleDateString('en-CA', {
   year: 'numeric', month: 'short', day: 'numeric'
 });
 
-// ── CHART 1: Artist dominance from top 200 tracks ──────────────
+// ── CHART 1: Artist dominance from all top tracks ──────────────
 const artistTotals: Record<string, number> = {};
-topTracks200.forEach(t => {
+data.topTracks.forEach(t => {
   artistTotals[t.artist] = (artistTotals[t.artist] ?? 0) + t.playcount;
 });
 const totalTrackPlays = Object.values(artistTotals).reduce((a, b) => a + b, 0);
@@ -100,7 +101,7 @@ const cliffFill = cliffPath
 
       <!-- CHART 1: Artist Dominance Donut -->
       <div class="chart-card chart-wide">
-        <div class="chart-title">Artist Dominance <span class="chart-sub">% of top 200 track plays</span></div>
+        <div class="chart-title">Artist Dominance <span class="chart-sub">% of top {data.topTracks.length} track plays</span></div>
         <div class="donut-wrap">
           <svg viewBox="0 0 220 220" width="220" height="220" class="donut-svg">
             {donutSegments.map(s => (
@@ -183,7 +184,7 @@ const cliffFill = cliffPath
         </div>
         <div class="loyalty-legend">
           <span><span class="bar-plays-dot"></span> scrobbles</span>
-          <span><span class="album-pip filled"></span> album in my top 25</span>
+          <span><span class="album-pip filled"></span> album in my top {topAlbums.length}</span>
         </div>
       </div>
 
