@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Terminal from '../components/Terminal.astro';
 
 interface Props {
   title: string;
@@ -64,10 +65,10 @@ function isActive(href: string) {
     <!-- TAB BAR -->
     <div class="tabbar">
       <!-- Desktop tabs -->
-      <div class="tab active desktop-only">
+      <button type="button" class="tab desktop-only" id="tab-files" aria-pressed="true">
         <span class="tab-accent">⬤</span> Files
-      </div>
-      <div class="tab muted desktop-only">&gt;_ Terminal</div>
+      </button>
+      <button type="button" class="tab desktop-only" id="tab-terminal" aria-pressed="false">&gt;_ Terminal</button>
 
       <!-- Theme picker (desktop) -->
       <div class="theme-picker desktop-only" id="theme-picker">
@@ -97,6 +98,7 @@ function isActive(href: string) {
           <span class="bc-sep">›</span>
           <span class="bc-file">{file}</span>
         </div>
+        <button class="mobile-theme-btn mobile-terminal-btn" id="mobile-terminal-btn" title="Terminal" aria-label="Terminal" aria-pressed="false">&gt;_</button>
         <!-- Mobile theme toggle -->
         <button class="mobile-theme-btn" id="mobile-theme-btn" title="Change theme" aria-label="Change theme">◐</button>
       </div>
@@ -165,12 +167,14 @@ function isActive(href: string) {
         </main>
       </div>
 
+      <Terminal />
+
     </div><!-- /main-layout -->
 
     <!-- STATUS BAR -->
     <footer class="statusbar">
       <span><span class="status-dot">●</span> Ready</span>
-      <span>{file} — Markdown</span>
+      <span id="status-file">{file} — Markdown</span>
     </footer>
 
   </div><!-- /window -->
@@ -179,31 +183,7 @@ function isActive(href: string) {
 </html>
 
 <script>
-  // Theme colours are in styles/global.css.
-  const themeNames: Record<string, string> = {
-    solarized:    'Solarized Light',
-    matrix:       'Dark Matrix',
-    macintosh:    'Classic Macintosh',
-    'blue-energy':'Blue Energy',
-  };
-
-  function applyTheme(name: string) {
-    if (!themeNames[name]) return;
-    document.documentElement.dataset.theme = name;
-
-    // Update dropdown label
-    const selected = document.getElementById('theme-selected');
-    if (selected) selected.innerHTML = `${themeNames[name]} <span class="dropdown-arrow">▾</span>`;
-
-    // Update active states in menus
-    document.querySelectorAll('[data-theme]').forEach(el => {
-      if (el.tagName === 'LI' || el.classList.contains('sidebar-theme-item')) {
-        el.classList.toggle('active', (el as HTMLElement).dataset.theme === name);
-      }
-    });
-
-    sessionStorage.setItem('theme', name);
-  }
+  import { applyTheme, themeNames } from '../scripts/theme';
 
   // Restore theme from session
   const savedTheme = sessionStorage.getItem('theme') || 'solarized';
@@ -397,6 +377,10 @@ function isActive(href: string) {
     transition: background 0.2s;
   }
   .tab {
+    font-family: var(--mono);
+    background: none;
+    border: none;
+    cursor: pointer;
     padding: 7px 18px;
     font-size: 12px;
     color: var(--text-dim);
@@ -406,7 +390,8 @@ function isActive(href: string) {
     gap: 6px;
     white-space: nowrap;
   }
-  .tab.active {
+  .tab:hover { color: var(--accent); }
+  .tab[aria-pressed="true"] {
     background: var(--bg);
     color: var(--text);
     border-bottom: 2px solid var(--accent);
@@ -515,6 +500,8 @@ function isActive(href: string) {
     cursor: pointer;
     flex-shrink: 0;
   }
+  .mobile-terminal-btn { font-family: var(--mono); font-size: 12px; padding: 6px 7px; }
+  .mobile-terminal-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
   .mobile-theme-btn:hover { border-color: var(--accent); color: var(--accent); }
 
   /* ── HAMBURGER ── */
@@ -746,7 +733,7 @@ function isActive(href: string) {
     background: #c0c0c0;
     border-bottom: 2px solid #555;
   }
-  :global(:root[data-theme="macintosh"]) .tab.active {
+  :global(:root[data-theme="macintosh"]) .tab[aria-pressed="true"] {
     background: #ffffff;
     border: 2px solid #555;
     border-bottom: none;

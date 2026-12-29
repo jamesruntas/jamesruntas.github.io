@@ -1,25 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
-
-const skills = {
-  'Cybersecurity': ['Penetration Testing', 'Vulnerability Assessments', 'Network Traffic Analysis', 'Threat Detection', 'Phishing Analysis', 'Digital Forensics', 'Red Teaming'],
-  'Software & Cloud': ['Python', 'Java', 'JavaScript', 'C/C++', 'Go', 'SQL', 'Docker', 'Kubernetes', 'AWS', 'GCP', 'Kafka', 'RHEL', 'Kali', 'Debian'],
-  'AI / ML': ['CNNs', 'Transfer Learning', 'Ensemble Methods', 'Sensor Pattern Detection', 'Medical Imaging', 'Anaconda'],
-  'Business & Strategy': ['R&D Feasibility Analysis', 'Technical Due Diligence', 'SR&ED Filing', 'Tech Strategy', 'Client Management', 'Startup Research'],
-};
+import { intro, skills, currently } from '../data/about';
 ---
 
 <Base title="About" file="me.md" folder="about">
   <h1>JAMES<br/>RUNTAS</h1>
 
-  <p>
-    Technical Manager and engineer based in <code>Toronto, Ontario 🍁</code> - bridging the gap between deep technical expertise and business strategy.
-    <span class="cursor"></span>
-  </p>
-
-  <p>
-    Engineer-turned-strategist with a <code>B.Eng. in Systems & Computer Engineering </code>, 3+ years evaluating technologies. Experienced in technical due diligence, startup landscape analysis, and R&D investment assessment across cloud, AI/ML, cybersecurity, and embedded systems. Seeks to apply deep technical pattern-recognition and business judgment to venture or corporate innovation contexts.
-  </p>
+  {intro.map((text, i) => (
+    <p>
+      {text.split('`').map((part, j) => j % 2 ? <code>{part}</code> : part)}
+      {i === 0 && <span class="cursor"></span>}
+    </p>
+  ))}
 
   {Object.entries(skills).map(([category, items]) => (
     <div class="skill-section">
@@ -32,9 +24,7 @@ const skills = {
 
   <h2>// CURRENTLY</h2>
   <ul class="status-list">
-    <li>Technical Manager – SR&ED Advisory at PwC</li>
-    <li>CompTIA Security+ · AWS Solutions Architect · Google IT Security</li>
-    <li>Open to interesting technical and strategic opportunities</li>
+    {currently.map(item => <li>{item}</li>)}
   </ul>
 </Base>
 

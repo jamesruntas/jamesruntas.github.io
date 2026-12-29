@@ -1,0 +1,77 @@
+---
+const suggestions = ['help', 'ls', 'cat work.md', 'open harbor', 'theme matrix'];
+---
+
+<section class="terminal" id="terminal" aria-label="Terminal">
+  <div class="term-line">Welcome to jamesruntas.ca. Type a command, or start with one of these:</div>
+  <div class="term-suggestions">
+    {suggestions.map(s => <button type="button" data-run={s}>{s}</button>)}
+  </div>
+  <div id="term-output" role="log"></div>
+  <form id="term-form" class="term-form">
+    <label id="term-prompt" class="term-prompt" for="term-input">user@portfolio:~$</label>
+    <input id="term-input" type="text" aria-label="Terminal command" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" />
+  </form>
+</section>
+
+<script>
+  import '../scripts/terminal';
+</script>
+
+<!-- Global, because the script creates the lines -->
+<style is:global>
+  .terminal {
+    display: none;
+    flex: 1;
+    min-width: 0;
+    overflow-y: auto;
+    position: relative;
+    padding: 20px 24px;
+    font-size: 13px;
+    line-height: 1.6;
+    cursor: text;
+  }
+  .terminal-open .terminal { display: block; }
+  .window.terminal-open .content-wrap { display: none; }
+
+  .term-line { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.6em; }
+  .term-line a { color: var(--blue); }
+  .term-command { margin-top: 10px; }
+  .term-prompt { color: var(--green); }
+  .term-heading { color: var(--accent); font-weight: 700; }
+  .term-folder { color: var(--blue); }
+  .term-error { color: var(--accent2); }
+  .term-dim { color: var(--text-dim); }
+
+  .term-suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+  .term-suggestions button {
+    font: inherit;
+    font-size: 12px;
+    color: var(--teal);
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 5px 10px;
+    cursor: pointer;
+  }
+  .term-suggestions button:hover { border-color: var(--accent); color: var(--accent); }
+
+  .term-form { display: flex; gap: 8px; margin-top: 10px; }
+  .term-form input {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    color: var(--text);
+    caret-color: var(--accent);
+    background: none;
+    border: none;
+    outline: none;
+    padding: 0;
+  }
+
+  @media (max-width: 700px) {
+    .terminal { padding: 16px; }
+    /* Below 16px, iPhones zoom in when the field is tapped */
+    .term-form input { font-size: 16px; }
+  }
+</style>
