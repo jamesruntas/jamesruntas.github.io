@@ -103,6 +103,13 @@ const sorted = posts.sort((a, b) =>
     white-space: nowrap;
   }
 
+  /* ── NARROW SCREENS: date and tags go below the title ── */
+  @media (max-width: 1000px) {
+    .post-header { flex-direction: column; align-items: stretch; gap: 8px; }
+    .post-right  { flex-direction: row; flex-wrap: wrap; align-items: center; padding-left: 17px; }
+    .post-tags   { justify-content: flex-start; }
+  }
+
   /* ── COLLAPSIBLE CONTENT ── */
   .post-content {
     display: grid;
