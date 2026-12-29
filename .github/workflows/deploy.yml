@@ -30,11 +30,16 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # If Last.fm is down, the site is built with the committed music.json.
+      - name: Update music data
+        continue-on-error: true
+        run: node scripts/update-music.mjs
+        env:
+          LASTFM_API_KEY: ${{ secrets.PUBLIC_LASTFM_API_KEY }}
+          LASTFM_USERNAME: ${{ secrets.PUBLIC_LASTFM_USERNAME }}
+
       - name: Build Astro site
         run: npm run build
-        env:
-          PUBLIC_LASTFM_API_KEY: ${{ secrets.PUBLIC_LASTFM_API_KEY }}
-          PUBLIC_LASTFM_USERNAME: ${{ secrets.PUBLIC_LASTFM_USERNAME }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
